@@ -97,11 +97,11 @@
                     android:visibility="gone">
 
                     <CheckBox
-                        android:id="@+id/cbTerms"
+                        android:id="@+id/cbAcept"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/accept"
-                        android:textSize="12sp" />
+                        android:text="@string/acept"
+                        android:textSize="10sp" />
 
                     <TextView
                         android:id="@+id/tvTerms"
@@ -112,27 +112,30 @@
                         android:padding="4dp"
                         android:text="@string/terms"
                         android:textColor="@color/match_green"
-                        android:textSize="12sp" />
+                        android:textSize="10sp" />
                 </LinearLayout>
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnLogin"
-                    android:onClick="login"
+                <TextView
+                    android:id="@+id/tvLogin"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:layout_marginTop="12dp"
-                    android:enabled="false"
+                    android:background="@drawable/bg_login"
+                    android:gravity="center"
+                    android:onClick="login"
                     android:text="@string/login"
-                    android:textSize="16sp" />
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
 
                 <TextView
-                    android:id="@+id/tvForgot"
+                    android:id="@+id/txtForgotPassword"
                     android:onClick="forgotPassword"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:padding="12dp"
-                    android:text="@string/forgot_password"
+                    android:text="@string/forgotPassword"
                     android:textColor="@color/match_green"
                     android:textSize="13sp" />
 
@@ -144,23 +147,21 @@
                     android:textColor="@color/gray_medium" />
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnGoogle"
-                    android:onClick="callSignInGoogle"
+                    android:id="@+id/btSignGoogle"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:layout_marginTop="8dp"
+                    android:onClick="callSignInGoogle"
                     android:text="@string/google"
-                    android:textColor="@color/match_green"
-                    android:textSize="16sp" />
-
-                <ProgressBar
-                    android:id="@+id/progress"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="12dp"
-                    android:visibility="gone" />
+                    android:textColor="@color/match_ink"
+                    android:textSize="16sp"
+                    app:icon="@drawable/google"
+                    app:iconGravity="textStart"
+                    app:iconPadding="12dp"
+                    app:iconSize="20dp"
+                    app:iconTint="@null"
+                    app:strokeColor="@color/match_line" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>

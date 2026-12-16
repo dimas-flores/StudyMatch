@@ -30,6 +30,10 @@
             android:name=".MainActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".TermsActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

@@ -10,11 +10,11 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.widget.doOnTextChanged
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.firestore.FirebaseFirestore
@@ -98,7 +98,7 @@ class LoginActivity : AppCompatActivity() {
                     if (lyTerms.visibility == View.INVISIBLE) {
                         lyTerms.visibility = View.VISIBLE
                     } else {
-                        val cbAcept = findViewById<CheckBox>(R.id.cbTerms)
+                        val cbAcept = findViewById<CheckBox>(R.id.cbAcept)
                         if (cbAcept.isChecked) {
                             register()
                         }
@@ -163,19 +163,20 @@ class LoginActivity : AppCompatActivity() {
     // ---------------------------------------------------------------- validación y términos
 
     private fun manageButtonLogin() {
-        val btnLogin = findViewById<View>(R.id.btnLogin)
+        val tvLogin = findViewById<TextView>(R.id.tvLogin)
         email = etEmail.text.toString().trim()
         password = etPassword.text.toString()
-        btnLogin.isEnabled = !TextUtils.isEmpty(password) && ValidateEmail.isEmail(email)
+        if (TextUtils.isEmpty(password) || !ValidateEmail.isEmail(email)) {
+            tvLogin.background.mutate().setTint(ContextCompat.getColor(this, R.color.match_muted))
+            tvLogin.isEnabled = false
+        } else {
+            tvLogin.background.mutate().setTint(ContextCompat.getColor(this, R.color.match_green))
+            tvLogin.isEnabled = true
+        }
     }
 
     fun goTerms(view: View) {
-        MaterialAlertDialogBuilder(this)
-            .setTitle(R.string.terms_title)
-            .setMessage(R.string.terms_text)
-            .setPositiveButton("Acepto") { _, _ -> findViewById<TextView>(R.id.cbTerms).let { (it as CheckBox).isChecked = true } }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
+        startActivity(Intent(this, TermsActivity::class.java))
     }
 
     // ---------------------------------------------------------------- Google

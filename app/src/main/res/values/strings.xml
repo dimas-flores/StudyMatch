@@ -6,15 +6,19 @@
     <string name="invitation">Encuentra tu próximo grupo de estudio</string>
     <string name="email">Correo electrónico</string>
     <string name="password">Contraseña</string>
+    <string name="forgotPassword">¿Olvidaste tu contraseña?</string>
     <string name="login">Iniciar sesión</string>
-    <string name="login_or_register">Entrar / Crear cuenta</string>
-    <string name="forgot_password">¿Olvidaste tu contraseña?</string>
-    <string name="accept">He leído y acepto los</string>
-    <string name="terms">términos y condiciones</string>
-    <string name="or">o</string>
+    <string name="resetPassword">Enviar contraseña</string>
+    <string name="acept">He leído y acepto los</string>
+    <string name="terms">términos y condiciones de uso.</string>
+    <string name="empty_email">Introduce un email, por favor</string>
+    <string name="invalid_email">Parece que el email está mal escrito</string>
     <string name="google">Continuar con Google</string>
-    <string name="terms_title">Términos y condiciones</string>
-    <string name="terms_text">StudyMatch es un proyecto académico para conectar estudiantes. Tu perfil y las sesiones que publiques pueden ser visibles para otros usuarios de la app. Al crear una cuenta aceptas el uso de estos datos para el funcionamiento de la aplicación.</string>
+    <string name="or">o</string>
+    <string name="bar_title_terms">Términos y Condiciones de Uso</string>
+    <string name="terms1">StudyMatch es un proyecto académico para conectar estudiantes que quieren estudiar en grupo.</string>
+    <string name="terms2">Tu perfil y las sesiones que publiques pueden ser visibles para otros usuarios de la app.</string>
+    <string name="terms3">Al crear una cuenta aceptas usar la app con respeto y compartir solo información que quieras mostrar.</string>
 
     <!-- Lista -->
     <string name="search_hint">Buscar tarea</string>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/match_background"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        style="@style/viewCustom"
+        android:text="@string/bar_title_terms"
+        android:textColor="@color/match_ink"
+        android:textSize="20sp" />
+
+    <TextView
+        style="@style/viewCustom"
+        android:text="@string/terms1"
+        android:textColor="@color/match_ink"
+        android:textSize="15sp" />
+
+    <TextView
+        style="@style/viewCustom"
+        android:text="@string/terms2"
+        android:textColor="@color/match_ink"
+        android:textSize="15sp" />
+
+    <TextView
+        style="@style/viewCustom"
+        android:text="@string/terms3"
+        android:textColor="@color/match_ink"
+        android:textSize="15sp" />
+</LinearLayout>

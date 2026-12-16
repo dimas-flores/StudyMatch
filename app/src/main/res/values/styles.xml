@@ -10,4 +10,10 @@
         <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/gray_strong</item>
     </style>
+    <!-- Estilo común de las vistas del login (cap. 15) -->
+    <style name="viewCustom">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_margin">8dp</item>
+    </style>
 </resources>
