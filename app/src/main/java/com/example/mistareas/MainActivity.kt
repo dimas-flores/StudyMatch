@@ -154,7 +154,8 @@ class MainActivity : AppCompatActivity() {
             text = if (session.creatorId == auth.currentUser?.uid) "Tu sesión" else "Me interesa"
             isEnabled = session.creatorId != auth.currentUser?.uid
             cornerRadius = dp(18)
-            setBackgroundColor(getColor(R.color.match_green))
+            // Gris cuando es tu propia sesión, para que se note que está desactivado
+            setBackgroundColor(getColor(if (isEnabled) R.color.match_green else R.color.match_muted))
             setTextColor(getColor(R.color.white))
             setOnClickListener { joinSession(session) }
         }
