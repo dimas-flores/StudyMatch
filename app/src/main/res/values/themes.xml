@@ -2,14 +2,26 @@
 <resources>
     <!-- Tema base: sin ActionBar (cada pantalla trae su propia Toolbar) -->
     <style name="Base.Theme.MisTareas" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/orange_dark</item>
+        <item name="colorPrimary">@color/match_green</item>
         <item name="colorOnPrimary">@color/white</item>
-        <item name="colorPrimaryContainer">@color/pastel_yellow</item>
-        <item name="colorSecondary">@color/blue</item>
-        <item name="colorSecondaryContainer">@color/pastel_yellow</item>
-        <item name="colorOnSecondaryContainer">@color/gray_dark</item>
-        <item name="android:statusBarColor">@color/gray_dark</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorPrimaryContainer">@color/match_green_light</item>
+        <item name="colorOnPrimaryContainer">@color/match_ink</item>
+        <item name="colorSecondary">@color/match_green</item>
+        <item name="colorSecondaryContainer">@color/match_green_light</item>
+        <item name="colorOnSecondaryContainer">@color/match_ink</item>
+        <item name="android:colorBackground">@color/match_background</item>
+        <item name="colorSurface">@color/match_surface</item>
+        <item name="colorOnSurface">@color/match_ink</item>
+        <item name="colorOnSurfaceVariant">@color/match_muted</item>
+        <item name="colorSurfaceVariant">@color/match_green_light</item>
+        <item name="colorSurfaceContainerLow">@color/match_surface</item>
+        <item name="colorSurfaceContainer">@color/match_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/match_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/match_surface</item>
+        <item name="colorOutline">@color/match_muted</item>
+        <item name="colorOutlineVariant">@color/match_line</item>
+        <item name="android:statusBarColor">@color/match_background</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <style name="Theme.MisTareas" parent="Base.Theme.MisTareas" />

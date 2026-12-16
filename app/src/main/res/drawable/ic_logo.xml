@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo de StudyMatch: dos compañeros que conversan sobre un libro abierto -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Burbuja izquierda -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M44,27C35.7,27 29,33 29,40.5C29,44.3 30.7,47.7 33.5,50.1L32,58L40.3,53.4C41.5,53.8 42.7,54 44,54C52.3,54 59,48 59,40.5C59,33 52.3,27 44,27Z" />
+    <!-- Burbuja derecha, el borde del color del fondo la separa de la otra -->
+    <path
+        android:fillColor="#FFFFC857"
+        android:strokeColor="@color/match_green"
+        android:strokeWidth="2.5"
+        android:pathData="M64,35C55.7,35 49,40.6 49,47.5C49,54.4 55.7,60 64,60C65.4,60 66.8,59.8 68.1,59.5L76,63.5L74.4,56.2C77.2,53.9 79,50.9 79,47.5C79,40.6 72.3,35 64,35Z" />
+    <!-- Libro abierto -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M30,64C38,62 47,63.5 52.8,68L52.8,80C47,76 38,74.5 30,76ZM78,64C70,62 61,63.5 55.2,68L55.2,80C61,76 70,74.5 78,76Z" />
+</vector>
