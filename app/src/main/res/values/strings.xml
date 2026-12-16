@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">StudyMatch</string>
+
+    <!-- Login -->
+    <string name="invitation">Encuentra tu próximo grupo de estudio</string>
+    <string name="email">Correo electrónico</string>
+    <string name="password">Contraseña</string>
+    <string name="login">Iniciar sesión</string>
+    <string name="login_or_register">Entrar / Crear cuenta</string>
+    <string name="forgot_password">¿Olvidaste tu contraseña?</string>
+    <string name="accept">He leído y acepto los</string>
+    <string name="terms">términos y condiciones</string>
+    <string name="or">o</string>
+    <string name="google">Continuar con Google</string>
+    <string name="terms_title">Términos y condiciones</string>
+    <string name="terms_text">StudyMatch es un proyecto académico para conectar estudiantes. Tu perfil y las sesiones que publiques pueden ser visibles para otros usuarios de la app. Al crear una cuenta aceptas el uso de estos datos para el funcionamiento de la aplicación.</string>
+
+    <!-- Lista -->
+    <string name="search_hint">Buscar tarea</string>
+    <string name="filter_all">Todas</string>
+    <string name="filter_pending">Pendientes</string>
+    <string name="filter_today">Hoy</string>
+    <string name="filter_overdue">Vencidas</string>
+    <string name="filter_done">Completadas</string>
+    <string name="new_task">Nueva tarea</string>
+    <string name="empty_none">Aún no tienes tareas.\nToca «Nueva tarea» para crear la primera.</string>
+    <string name="empty_filter">No hay tareas con este filtro.</string>
+    <string name="sort">Ordenar</string>
+    <string name="sort_due">Por fecha límite</string>
+    <string name="sort_priority">Por prioridad</string>
+    <string name="sort_created">Más recientes</string>
+    <string name="logout">Cerrar sesión</string>
+    <string name="timer">Cronómetro</string>
+
+    <!-- Formulario -->
+    <string name="edit_task">Editar tarea</string>
+    <string name="title">Título</string>
+    <string name="description">Descripción (opcional)</string>
+    <string name="due_label">Fecha y hora límite</string>
+    <string name="pick_date">Elegir fecha</string>
+    <string name="pick_time">Hora</string>
+    <string name="clear_date">Quitar fecha</string>
+    <string name="duration_label">Duración estimada</string>
+    <string name="minutes">min</string>
+    <string name="priority_label">Prioridad</string>
+    <string name="priority_low">Baja</string>
+    <string name="priority_medium">Media</string>
+    <string name="priority_high">Alta</string>
+    <string name="category_label">Categoría</string>
+    <string name="reminder_label">Recordatorio</string>
+    <string name="spent_label">Tiempo dedicado (cronómetro)</string>
+    <string name="save">Guardar</string>
+    <string name="delete">Eliminar</string>
+    <string name="cancel">Cancelar</string>
+
+    <string-array name="categories">
+        <item>Personal</item>
+        <item>Estudios</item>
+        <item>Trabajo</item>
+        <item>Hogar</item>
+        <item>Salud</item>
+        <item>Otros</item>
+    </string-array>
+
+    <!-- Debe coincidir en orden con REMINDER_VALUES en TaskEditActivity -->
+    <string-array name="reminders">
+        <item>Sin recordatorio</item>
+        <item>A la hora límite</item>
+        <item>5 minutos antes</item>
+        <item>15 minutos antes</item>
+        <item>30 minutos antes</item>
+        <item>1 hora antes</item>
+        <item>1 día antes</item>
+    </string-array>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta basada en la del cap. 13 (Wild Running), ordenada de claro a oscuro -->
+<resources>
+    <!-- Neutros -->
+    <color name="transparent">#00FFFFFF</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+
+    <!-- Amarillos / naranjas -->
+    <color name="pastel_yellow">#F9EEB3</color>
+    <color name="orange">#FFC107</color>
+    <color name="orange_dark">#C7980C</color>
+
+    <!-- Salmones (usados para prioridad alta y tareas vencidas) -->
+    <color name="salmon_pastel">#FFCCDD</color>
+    <color name="salmon">#EA786F</color>
+    <color name="salmon_dark">#FF4F78</color>
+
+    <!-- Azules -->
+    <color name="blue_pastel">#CCE6FF</color>
+    <color name="blue_light">#00BCD4</color>
+    <color name="blue">#2B91F7</color>
+
+    <!-- Grises -->
+    <color name="gray_light">#F7F7F7</color>
+    <color name="gray">#D8D8D8</color>
+    <color name="gray_medium">#787878</color>
+    <color name="gray_strong">#5B5B5B</color>
+    <color name="gray_dark">#2B2A29</color>
+
+    <!-- Funcionales -->
+    <color name="green">#4CAF50</color>
+
+    <color name="match_background">#F5F6F0</color>
+    <color name="match_surface">#FFFFFF</color>
+    <color name="match_green">#225B4B</color>
+    <color name="match_green_light">#DCECE2</color>
+    <color name="match_ink">#17241F</color>
+    <color name="match_muted">#68766E</color>
+    <color name="match_line">#D9E2DA</color>
+</resources>

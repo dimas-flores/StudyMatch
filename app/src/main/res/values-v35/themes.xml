@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 15+: se desactiva el modo "edge-to-edge" obligatorio para que
+         la barra de estado no tape la Toolbar. -->
+    <style name="Theme.MisTareas" parent="Base.Theme.MisTareas">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

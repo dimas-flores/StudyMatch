@@ -1,0 +1,22 @@
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+.kotlin/
+
+# Android Studio user-specific files
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/deploymentTargetDropDown.xml
+.idea/gradle.xml
+*.iml
+
+# Firebase app configuration contains project identifiers and client settings
+app/google-services.json
+
+# Signing keys and local secrets
+*.jks
+*.keystore
+secrets.properties

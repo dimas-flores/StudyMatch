@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema base: sin ActionBar (cada pantalla trae su propia Toolbar) -->
+    <style name="Base.Theme.MisTareas" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/orange_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/pastel_yellow</item>
+        <item name="colorSecondary">@color/blue</item>
+        <item name="colorSecondaryContainer">@color/pastel_yellow</item>
+        <item name="colorOnSecondaryContainer">@color/gray_dark</item>
+        <item name="android:statusBarColor">@color/gray_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.MisTareas" parent="Base.Theme.MisTareas" />
+</resources>
