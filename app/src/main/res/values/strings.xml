@@ -73,4 +73,7 @@
         <item>1 hora antes</item>
         <item>1 día antes</item>
     </string-array>
+    <string name="empty_sessions">Todavía no hay sesiones.\nPublica la primera e invita a estudiar.</string>
+    <string name="empty_search">No encontramos sesiones con esa búsqueda.</string>
+    <string name="publish_first">Publicar la primera sesión</string>
 </resources>

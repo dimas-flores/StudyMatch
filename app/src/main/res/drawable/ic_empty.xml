@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pantalla sin sesiones: un libro abierto esperando a que alguien inicie la conversación -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="160dp"
+    android:viewportWidth="160"
+    android:viewportHeight="160">
+    <path
+        android:fillColor="@color/match_green_light"
+        android:pathData="M80,8a72,72 0,1 1,-0.1 0Z" />
+    <!-- Libro -->
+    <path
+        android:fillColor="@color/match_green"
+        android:pathData="M36,92C50,88 66,91 77,100L77,124C66,117 50,115 36,118ZM124,92C110,88 94,91 83,100L83,124C94,117 110,115 124,118Z" />
+    <!-- Burbuja con un signo más -->
+    <path
+        android:fillColor="#FFFFC857"
+        android:pathData="M80,34C65,34 53,43.4 53,55C53,66.6 65,76 80,76C83,76 86,75.6 88.7,74.9L102,81L98.5,69.4C103.7,65.6 107,60.6 107,55C107,43.4 95,34 80,34Z" />
+    <path
+        android:fillColor="@color/match_green"
+        android:pathData="M77,44h6v8h8v6h-8v8h-6v-8h-8v-6h8z" />
+</vector>

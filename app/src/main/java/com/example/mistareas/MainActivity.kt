@@ -39,7 +39,9 @@ class MainActivity : AppCompatActivity() {
     private val db by lazy { FirebaseFirestore.getInstance() }
     private val auth by lazy { FirebaseAuth.getInstance() }
     private lateinit var sessionList: LinearLayout
-    private lateinit var emptyState: TextView
+    private lateinit var emptyState: View
+    private lateinit var emptyText: TextView
+    private lateinit var emptyAction: View
     private lateinit var searchInput: EditText
     private lateinit var profileSummary: TextView
     private var sessions: List<StudySession> = emptyList()
@@ -52,6 +54,9 @@ class MainActivity : AppCompatActivity() {
 
         sessionList = findViewById(R.id.sessionList)
         emptyState = findViewById(R.id.emptyState)
+        emptyText = findViewById(R.id.emptyText)
+        emptyAction = findViewById(R.id.emptyAction)
+        emptyAction.setOnClickListener { showCreateSessionDialog() }
         searchInput = findViewById(R.id.searchInput)
         profileSummary = findViewById(R.id.profileSummary)
 
@@ -121,6 +126,9 @@ class MainActivity : AppCompatActivity() {
             query.isBlank() || listOf(it.topic, it.course, it.place, it.host).any { text -> text.lowercase().contains(query) }
         }
         emptyState.visibility = if (filtered.isEmpty()) View.VISIBLE else View.GONE
+        // Una búsqueda sin resultados no es lo mismo que no tener sesiones
+        emptyText.setText(if (query.isBlank()) R.string.empty_sessions else R.string.empty_search)
+        emptyAction.visibility = if (query.isBlank()) View.VISIBLE else View.GONE
         filtered.forEach { sessionList.addView(sessionCard(it)) }
     }
 
@@ -137,8 +145,12 @@ class MainActivity : AppCompatActivity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(18))
         }
-        val course = label(session.course.uppercase(), 12, R.color.match_green, true)
-        content.addView(course)
+        val color = courseColor(session.course)
+        val course = label(session.course.uppercase(), 12, R.color.white, true).apply {
+            background = rounded(color, dp(12).toFloat())
+            setPadding(dp(12), dp(5), dp(12), dp(5))
+        }
+        content.addView(course, LinearLayout.LayoutParams(-2, -2).apply { bottomMargin = dp(5) })
         content.addView(label(session.topic, 20, R.color.match_ink, true, top = 5))
         content.addView(label("◷  ${session.schedule.ifBlank { "Horario por coordinar" }}", 14, R.color.match_muted, false, top = 12))
         content.addView(label("⌖  ${session.place.ifBlank { "Lugar por coordinar" }}", 14, R.color.match_muted, false, top = 5))
@@ -148,7 +160,13 @@ class MainActivity : AppCompatActivity() {
             gravity = Gravity.CENTER_VERTICAL
             setPadding(0, dp(15), 0, 0)
         }
-        val host = label("Con ${session.host.ifBlank { "estudiante" }}", 13, R.color.match_muted, false)
+        val hostName = session.host.ifBlank { "estudiante" }
+        val initial = label(hostName.trim().take(1).uppercase(), 16, R.color.white, true).apply {
+            gravity = Gravity.CENTER
+            background = rounded(color, dp(18).toFloat())
+        }
+        footer.addView(initial, LinearLayout.LayoutParams(dp(36), dp(36)).apply { marginEnd = dp(10) })
+        val host = label("Con $hostName", 13, R.color.match_muted, false).apply { gravity = Gravity.CENTER_VERTICAL }
         footer.addView(host, LinearLayout.LayoutParams(0, dp(44), 1f))
         val join = MaterialButton(this).apply {
             text = if (session.creatorId == auth.currentUser?.uid) "Tu sesión" else "Me interesa"
@@ -163,6 +181,20 @@ class MainActivity : AppCompatActivity() {
         content.addView(footer)
         card.addView(content)
         return card.apply { layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(13) } }
+    }
+
+    /** El mismo curso siempre recibe el mismo color, sin importar mayúsculas ni espacios. */
+    private fun courseColor(course: String): Int {
+        val colors = intArrayOf(
+            R.color.course_green, R.color.course_blue, R.color.course_purple,
+            R.color.course_terracotta, R.color.course_teal, R.color.course_rose
+        )
+        return getColor(colors[Math.floorMod(course.trim().lowercase().hashCode(), colors.size)])
+    }
+
+    private fun rounded(color: Int, radius: Float) = android.graphics.drawable.GradientDrawable().apply {
+        setColor(color)
+        cornerRadius = radius
     }
 
     private fun joinSession(session: StudySession) {

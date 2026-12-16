@@ -38,4 +38,12 @@
     <color name="match_ink">#17241F</color>
     <color name="match_muted">#68766E</color>
     <color name="match_line">#D9E2DA</color>
+
+    <!-- Colores de curso en las tarjetas: todos con buen contraste para texto blanco -->
+    <color name="course_green">#225B4B</color>
+    <color name="course_blue">#2F5D8C</color>
+    <color name="course_purple">#6B4C8A</color>
+    <color name="course_terracotta">#A4502F</color>
+    <color name="course_teal">#1F6F78</color>
+    <color name="course_rose">#9C3D5E</color>
 </resources>
