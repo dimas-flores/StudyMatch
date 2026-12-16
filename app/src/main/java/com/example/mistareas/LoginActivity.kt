@@ -2,259 +2,223 @@ package com.example.mistareas
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Patterns
+import android.text.TextUtils
 import android.view.View
 import android.widget.CheckBox
+import android.widget.EditText
 import android.widget.LinearLayout
-import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.isVisible
 import androidx.core.widget.doOnTextChanged
-import androidx.credentials.CredentialManager
-import androidx.credentials.CustomCredential
-import androidx.credentials.GetCredentialRequest
-import androidx.credentials.exceptions.GetCredentialCancellationException
-import androidx.credentials.exceptions.GetCredentialException
-import androidx.credentials.exceptions.NoCredentialException
-import androidx.lifecycle.lifecycleScope
-import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
-import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
-import com.google.android.material.button.MaterialButton
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions
+import com.google.android.gms.common.api.ApiException
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.textfield.TextInputEditText
-import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.FirebaseAuthUserCollisionException
-import com.google.firebase.auth.FirebaseAuthWeakPasswordException
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.SetOptions
-import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import kotlin.properties.Delegates
 
 /**
- * PANTALLA 1 — Inicio de sesión.
+ * PANTALLA 1 — Inicio de sesión, como en los capítulos 15 y 16.
  *  - Correo y contraseña, con registro en el mismo botón (cap. 15)
  *  - Recuperar contraseña (cap. 15)
- *  - Google (cap. 16, con Credential Manager, que reemplaza a GoogleSignIn)
+ *  - Google con GoogleSignIn y onActivityResult (cap. 16)
  */
+@Suppress("DEPRECATION") // el manual usa GoogleSignIn, startActivityForResult y onBackPressed
 class LoginActivity : AppCompatActivity() {
 
-    private lateinit var auth: FirebaseAuth
-    private lateinit var etEmail: TextInputEditText
-    private lateinit var etPassword: TextInputEditText
-    private lateinit var lyTerms: LinearLayout
-    private lateinit var cbTerms: CheckBox
-    private lateinit var btnLogin: MaterialButton
-    private lateinit var btnGoogle: MaterialButton
-    private lateinit var progress: ProgressBar
+    companion object {
+        lateinit var useremail: String
+        lateinit var providerSession: String
+    }
 
-    private val credentialManager by lazy { CredentialManager.create(this) }
+    private var email by Delegates.notNull<String>()
+    private var password by Delegates.notNull<String>()
+    private lateinit var etEmail: EditText
+    private lateinit var etPassword: EditText
+    private lateinit var lyTerms: LinearLayout
+    private lateinit var mAuth: FirebaseAuth
+
+    private val RESULT_CODE_GOOGLE_SIGN_IN = 100
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
 
-        auth = FirebaseAuth.getInstance()
+        lyTerms = findViewById(R.id.lyTerms)
+        lyTerms.visibility = View.INVISIBLE
 
         etEmail = findViewById(R.id.etEmail)
         etPassword = findViewById(R.id.etPassword)
-        lyTerms = findViewById(R.id.lyTerms)
-        cbTerms = findViewById(R.id.cbTerms)
-        btnLogin = findViewById(R.id.btnLogin)
-        btnGoogle = findViewById(R.id.btnGoogle)
-        progress = findViewById(R.id.progress)
+        mAuth = FirebaseAuth.getInstance()
 
-        // El botón solo se activa si el correo es válido y la contraseña tiene 6+ caracteres
-        etEmail.doOnTextChanged { _, _, _, _ -> updateLoginButton() }
-        etPassword.doOnTextChanged { _, _, _, _ -> updateLoginButton() }
-
-        btnLogin.setOnClickListener { login() }
-        btnGoogle.setOnClickListener { signInWithGoogle() }
-        findViewById<TextView>(R.id.tvForgot).setOnClickListener { resetPassword() }
-        findViewById<TextView>(R.id.tvTerms).setOnClickListener { showTerms() }
+        manageButtonLogin()
+        etEmail.doOnTextChanged { _, _, _, _ -> manageButtonLogin() }
+        etPassword.doOnTextChanged { _, _, _, _ -> manageButtonLogin() }
     }
 
-    /** Sesión persistente: si ya hay un usuario conectado, va directo a la lista. */
+    /** Sesión persistente. */
     override fun onStart() {
         super.onStart()
-        if (auth.currentUser != null) goHome()
+        val currentUser = FirebaseAuth.getInstance().currentUser
+        if (currentUser != null) {
+            goHome(currentUser.email.toString(), currentUser.providerId)
+        }
+    }
+
+    /** "Atrás" en el login lleva a la pantalla de inicio del teléfono. */
+    @Deprecated("Como en el cap. 15")
+    override fun onBackPressed() {
+        val startMain = Intent(Intent.ACTION_MAIN)
+        startMain.addCategory(Intent.CATEGORY_HOME)
+        startMain.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        startActivity(startMain)
     }
 
     // ---------------------------------------------------------------- correo
 
-    private fun email() = etEmail.text.toString().trim()
-    private fun password() = etPassword.text.toString()
-
-    private fun isValidEmail(email: String) = Patterns.EMAIL_ADDRESS.matcher(email).matches()
-
-    private fun updateLoginButton() {
-        btnLogin.isEnabled = isValidEmail(email()) && password().length >= 6 && !progress.isVisible
+    fun login(view: View) {
+        loginUser()
     }
 
-    /**
-     * Mismo flujo que el cap. 15:
-     *  1. Intenta iniciar sesión.
-     *  2. Si falla, muestra los términos (puede ser un usuario nuevo).
-     *  3. Si los acepta y vuelve a pulsar, se crea la cuenta.
-     */
-    private fun login() {
-        setLoading(true)
-        auth.signInWithEmailAndPassword(email(), password())
+    private fun loginUser() {
+        email = etEmail.text.toString().trim()
+        password = etPassword.text.toString()
+
+        mAuth.signInWithEmailAndPassword(email, password)
             .addOnCompleteListener(this) { task ->
-                setLoading(false)
                 if (task.isSuccessful) {
-                    saveUserProfile("email")
-                    goHome()
-                } else if (!lyTerms.isVisible) {
-                    lyTerms.visibility = View.VISIBLE
-                    btnLogin.text = getString(R.string.login_or_register)
-                    toast("¿Eres nuevo? Acepta los términos y pulsa de nuevo para crear tu cuenta. Si ya tienes cuenta, revisa la contraseña.")
-                } else if (cbTerms.isChecked) {
-                    register()
+                    goHome(email, "email")
                 } else {
-                    toast("Acepta los términos para crear tu cuenta")
+                    if (lyTerms.visibility == View.INVISIBLE) {
+                        lyTerms.visibility = View.VISIBLE
+                    } else {
+                        val cbAcept = findViewById<CheckBox>(R.id.cbTerms)
+                        if (cbAcept.isChecked) {
+                            register()
+                        }
+                    }
                 }
             }
     }
 
     private fun register() {
-        setLoading(true)
-        auth.createUserWithEmailAndPassword(email(), password())
-            .addOnCompleteListener(this) { task ->
-                setLoading(false)
+        email = etEmail.text.toString().trim()
+        password = etPassword.text.toString()
+
+        FirebaseAuth.getInstance().createUserWithEmailAndPassword(email, password)
+            .addOnCompleteListener { task ->
                 if (task.isSuccessful) {
-                    saveUserProfile("email", isNew = true)
-                    toast("¡Cuenta creada!")
-                    goHome()
-                } else {
-                    toast(
-                        when (task.exception) {
-                            is FirebaseAuthUserCollisionException ->
-                                "Ese correo ya tiene cuenta: la contraseña es incorrecta"
-                            is FirebaseAuthWeakPasswordException ->
-                                "La contraseña debe tener al menos 6 caracteres"
-                            else -> "No se pudo crear la cuenta: ${task.exception?.localizedMessage}"
-                        }
+                    val dateRegister = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
+                    // Firebase devuelve el correo en minúsculas; las reglas comparan con ese valor
+                    val userId = task.result.user?.email ?: email
+                    val dbRegister = FirebaseFirestore.getInstance()
+                    dbRegister.collection("users").document(userId).set(
+                        hashMapOf(
+                            "user" to userId,
+                            "dateRegister" to dateRegister
+                        )
                     )
-                }
-            }
-    }
-
-    /** Recuperar contraseña usando el correo que ya está escrito (mejora de UX del cap. 15). */
-    private fun resetPassword() {
-        val email = email()
-        if (!isValidEmail(email)) {
-            etEmail.error = "Escribe aquí tu correo y vuelve a pulsar"
-            etEmail.requestFocus()
-            return
-        }
-        auth.sendPasswordResetEmail(email)
-            .addOnCompleteListener(this) { task ->
-                if (task.isSuccessful) {
-                    toast("Te enviamos un correo a $email para cambiar tu contraseña (revisa también spam)")
+                    goHome(userId, "email")
                 } else {
-                    toast("No se pudo enviar el correo: ${task.exception?.localizedMessage}")
+                    Toast.makeText(this, "Error, algo ha ido mal :(", Toast.LENGTH_SHORT).show()
                 }
             }
     }
 
-    // ---------------------------------------------------------------- Google
-
-    private fun signInWithGoogle() {
-        // default_web_client_id se genera solo al añadir google-services.json
-        val googleOption = GetSignInWithGoogleOption
-            .Builder(getString(R.string.default_web_client_id))
-            .build()
-
-        val request = GetCredentialRequest.Builder()
-            .addCredentialOption(googleOption)
-            .build()
-
-        setLoading(true)
-        lifecycleScope.launch {
-            try {
-                val result = credentialManager.getCredential(this@LoginActivity, request)
-                val credential = result.credential
-
-                if (credential is CustomCredential &&
-                    credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
-                ) {
-                    val googleId = GoogleIdTokenCredential.createFrom(credential.data)
-                    firebaseAuthWithGoogle(googleId.idToken)
-                } else {
-                    setLoading(false)
-                    toast("Tipo de credencial no reconocido")
-                }
-            } catch (e: GetCredentialCancellationException) {
-                setLoading(false) // el usuario cerró la ventana: no hacemos nada
-            } catch (e: NoCredentialException) {
-                setLoading(false)
-                toast("No hay cuentas de Google en este dispositivo. Agrega una en Ajustes.")
-            } catch (e: GetCredentialException) {
-                setLoading(false)
-                toast("Error con Google: ${e.localizedMessage}")
-            } catch (e: Exception) {
-                setLoading(false)
-                toast("No se pudo leer la cuenta de Google: ${e.localizedMessage}")
-            }
-        }
-    }
-
-    /** Cambia el token de Google por una sesión de Firebase. */
-    private fun firebaseAuthWithGoogle(idToken: String) {
-        val credential = GoogleAuthProvider.getCredential(idToken, null)
-        auth.signInWithCredential(credential)
-            .addOnCompleteListener(this) { task ->
-                setLoading(false)
-                if (task.isSuccessful) {
-                    val isNew = task.result?.additionalUserInfo?.isNewUser == true
-                    saveUserProfile("google", isNew)
-                    goHome()
-                } else {
-                    toast("Error al conectar con Google: ${task.exception?.localizedMessage}")
-                }
-            }
-    }
-
-    // ---------------------------------------------------------------- comunes
-
-    /** Guarda o actualiza users/{uid} en Firestore. */
-    private fun saveUserProfile(provider: String, isNew: Boolean = false) {
-        val user = auth.currentUser ?: return
-        val data = hashMapOf<String, Any?>(
-            "email" to user.email,
-            "name" to user.displayName,
-            "provider" to provider,
-            "lastLogin" to Timestamp.now()
-        )
-        if (isNew) data["dateRegister"] = Timestamp.now()
-
-        FirebaseFirestore.getInstance()
-            .collection("users").document(user.uid)
-            .set(data, SetOptions.merge())
-    }
-
-    private fun goHome() {
+    private fun goHome(email: String, provider: String) {
+        useremail = email
+        providerSession = provider
         startActivity(Intent(this, MainActivity::class.java))
-        finish() // así el botón "Atrás" no vuelve al login
+        finish()
     }
 
-    private fun showTerms() {
+    // ---------------------------------------------------------------- recuperar contraseña
+
+    fun forgotPassword(view: View) {
+        resetPassword()
+    }
+
+    private fun resetPassword() {
+        val email = etEmail.text.toString().trim()
+        if (!TextUtils.isEmpty(email)) {
+            mAuth.sendPasswordResetEmail(email)
+                .addOnCompleteListener { task ->
+                    if (task.isSuccessful) {
+                        Toast.makeText(this, "Email enviado a $email", Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(this, "No se encontró el usuario con este correo", Toast.LENGTH_SHORT).show()
+                    }
+                }
+        } else {
+            Toast.makeText(this, "Indica un email", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    // ---------------------------------------------------------------- validación y términos
+
+    private fun manageButtonLogin() {
+        val btnLogin = findViewById<View>(R.id.btnLogin)
+        email = etEmail.text.toString().trim()
+        password = etPassword.text.toString()
+        btnLogin.isEnabled = !TextUtils.isEmpty(password) && ValidateEmail.isEmail(email)
+    }
+
+    fun goTerms(view: View) {
         MaterialAlertDialogBuilder(this)
             .setTitle(R.string.terms_title)
             .setMessage(R.string.terms_text)
-            .setPositiveButton("Acepto") { _, _ -> cbTerms.isChecked = true }
+            .setPositiveButton("Acepto") { _, _ -> findViewById<TextView>(R.id.cbTerms).let { (it as CheckBox).isChecked = true } }
             .setNegativeButton(R.string.cancel, null)
             .show()
     }
 
-    private fun setLoading(loading: Boolean) {
-        progress.isVisible = loading
-        btnGoogle.isEnabled = !loading
-        updateLoginButton()
+    // ---------------------------------------------------------------- Google
+
+    fun callSignInGoogle(view: View) {
+        signInGoogle()
     }
 
-    private fun toast(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
+    private fun signInGoogle() {
+        // default_web_client_id se genera solo al añadir google-services.json
+        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+            .requestIdToken(getString(R.string.default_web_client_id))
+            .requestEmail()
+            .build()
+
+        val googleSignInClient = GoogleSignIn.getClient(this, gso)
+        googleSignInClient.signOut() // Cierra la sesión previa para forzar la selección de cuenta
+        startActivityForResult(googleSignInClient.signInIntent, RESULT_CODE_GOOGLE_SIGN_IN)
+    }
+
+    @Deprecated("Como en el cap. 16")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == RESULT_CODE_GOOGLE_SIGN_IN) {
+            try {
+                val task = GoogleSignIn.getSignedInAccountFromIntent(data)
+                val account = task.getResult(ApiException::class.java)!!
+                email = account.email!!
+                val credential = GoogleAuthProvider.getCredential(account.idToken, null)
+                mAuth.signInWithCredential(credential).addOnCompleteListener { result ->
+                    if (result.isSuccessful) {
+                        goHome(email, "Google")
+                    } else {
+                        showError("Google")
+                    }
+                }
+            } catch (e: ApiException) {
+                showError("Google")
+            }
+        }
+    }
+
+    private fun showError(provider: String) {
+        Toast.makeText(this, "Error en la conexión con $provider", Toast.LENGTH_SHORT).show()
+    }
 }

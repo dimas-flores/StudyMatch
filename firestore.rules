@@ -3,7 +3,9 @@ service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid} {
       allow read: if request.auth != null;
-      allow create, update, delete: if request.auth != null && request.auth.uid == uid;
+      // Perfil por uid; registro por correo, como en el cap. 15
+      allow create, update, delete: if request.auth != null
+        && (request.auth.uid == uid || request.auth.token.email == uid);
     }
 
     match /sessions/{sessionId} {

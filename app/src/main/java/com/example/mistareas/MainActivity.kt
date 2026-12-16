@@ -61,11 +61,6 @@ class MainActivity : AppCompatActivity() {
         profileSummary = findViewById(R.id.profileSummary)
 
         findViewById<MaterialButton>(R.id.profileButton).setOnClickListener { showProfileDialog() }
-        findViewById<MaterialButton>(R.id.signOutButton).setOnClickListener {
-            auth.signOut()
-            startActivity(android.content.Intent(this, LoginActivity::class.java))
-            finish()
-        }
         findViewById<ExtendedFloatingActionButton>(R.id.addSessionButton).setOnClickListener {
             showCreateSessionDialog()
         }
@@ -76,6 +71,18 @@ class MainActivity : AppCompatActivity() {
         })
         loadProfile()
         listenForSessions()
+        Toast.makeText(this, "Hola ${LoginActivity.useremail}", Toast.LENGTH_SHORT).show()
+    }
+
+    fun callSignOut(view: View) {
+        signOut()
+    }
+
+    private fun signOut() {
+        LoginActivity.useremail = ""
+        FirebaseAuth.getInstance().signOut()
+        startActivity(android.content.Intent(this, LoginActivity::class.java))
+        finish()
     }
 
     override fun onDestroy() {

@@ -105,6 +105,7 @@
 
                     <TextView
                         android:id="@+id/tvTerms"
+                        android:onClick="goTerms"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="4dp"
@@ -116,6 +117,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnLogin"
+                    android:onClick="login"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:layout_marginTop="12dp"
@@ -125,6 +127,7 @@
 
                 <TextView
                     android:id="@+id/tvForgot"
+                    android:onClick="forgotPassword"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center"
@@ -142,6 +145,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnGoogle"
+                    android:onClick="callSignInGoogle"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
