@@ -1,24 +1,57 @@
 # StudyMatch
 
-App Android en Kotlin para encontrar compañeros y publicar sesiones de estudio. Proyecto independiente basado en Activities, XML, Firebase Authentication y Cloud Firestore.
+App Android en Kotlin para encontrar compañeros y publicar sesiones de estudio. Usa Activities, XML, Firebase Authentication y Cloud Firestore.
 
-## Funciones iniciales
+## Funciones
 
-- Inicio de sesión Google o correo con Firebase Authentication.
+- Inicio de sesión con Google o con correo y contraseña.
+- Registro con aceptación de términos y condiciones.
 - Recuperación de contraseña por correo.
 - Perfil con nombre, campus, cursos y horarios disponibles.
-- Sesiones de estudio en tiempo real desde Firestore.
-- Búsqueda por tema, curso, campus o anfitrión.
+- Sesiones de estudio en tiempo real, con búsqueda por tema, curso, campus o anfitrión.
 - Publicar una sesión y unirse como participante.
 
-## Ejecutar
+## Cómo ejecutarla
 
-Abre esta carpeta en Android Studio y ejecuta `app`. El proyecto reutiliza por ahora la configuración Firebase y el identificador Android de MisTareas para facilitar la demostración en el emulador. Para instalar ambas apps a la vez o separar sus datos, registra `com.example.studymatch` como una app Android nueva en Firebase, descarga su `google-services.json` y cambia `namespace` / `applicationId` en `app/build.gradle.kts` junto con el paquete Kotlin.
+1. Clona el repositorio y ábrelo en Android Studio.
+2. Pide `google-services.json` a quien administra el proyecto y cópialo en la carpeta `app/`. No está en GitHub y sin él la app no compila.
+3. En los ajustes de Gradle de Android Studio, elige **JDK 17**.
+4. Ejecuta `app` en un emulador o teléfono con Android 8.1 (API 27) o superior.
 
-Publica `firestore.rules` en Firebase Console → Firestore → Reglas antes de usar el perfil y las sesiones con la base de datos.
+El inicio con correo y contraseña funciona con estos pasos.
+
+### Inicio de sesión con Google
+
+Cada computadora firma la app con su propia clave, así que hay que registrar su huella SHA-1 en Firebase.
+
+1. Después de compilar una vez, ejecuta:
+
+   Linux o macOS:
+
+   ```
+   keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android
+   ```
+
+   Windows (PowerShell):
+
+   ```
+   keytool -list -v -keystore "$env:USERPROFILE\.android\debug.keystore" -alias androiddebugkey -storepass android
+   ```
+
+2. Envía la línea `SHA1` a quien administra el proyecto. Se agrega en Firebase Console → Configuración del proyecto → Tus apps → Agregar huella digital.
+3. Agrega una cuenta de Google en el emulador o teléfono.
+
+El identificador de la app en Firebase es `com.example.mistareas`.
+
+## Reglas de Firestore
+
+Las reglas están en `firestore.rules` y ya están publicadas en el proyecto `studymatch-51768`. Si las cambias, publícalas en Firebase Console → Firestore → Reglas.
 
 ## Datos
 
-- `users/{uid}`: perfil privado editable por su propietario; los perfiles autenticados se pueden leer para mostrar anfitriones.
+- `users/{uid}`: perfil del usuario.
+- `users/{correo}`: registro de las cuentas creadas con correo (`user` y `dateRegister`).
 - `sessions/{sessionId}`: tema, curso, horario, lugar, anfitrión, creador y fecha de publicación.
 - `sessions/{sessionId}/participants/{uid}`: registro de cada usuario que se une.
+
+Cada usuario solo puede modificar sus propios datos. Los perfiles y las sesiones los puede leer cualquier usuario que haya iniciado sesión.
