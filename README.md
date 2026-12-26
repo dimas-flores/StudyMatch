@@ -2,6 +2,21 @@
 
 App Android en Kotlin para encontrar compañeros y publicar sesiones de estudio. Usa Activities, XML, Firebase Authentication y Cloud Firestore.
 
+## Recorrido de uso
+
+1. Inicia sesión con Google o con correo y contraseña.
+2. Completa tu perfil con campus, cursos y horarios disponibles.
+3. Busca una sesión por tema, curso, campus o anfitrión.
+4. Únete como participante o publica una sesión para encontrar compañeros.
+
+## Tecnologías
+
+| Área | Tecnología |
+|---|---|
+| Aplicación | Android, Kotlin, Activities y vistas XML |
+| Autenticación | Firebase Authentication |
+| Datos en tiempo real | Cloud Firestore |
+
 ## Funciones
 
 - Inicio de sesión con Google o con correo y contraseña.
